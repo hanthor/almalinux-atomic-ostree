@@ -1,0 +1,42 @@
+metadata:
+  summary: "AlmaLinux GNOME"
+
+variables:
+  variant: "gnome"
+
+include:
+  - almalinux-base-atomic.yaml
+  - packages/gnome.yaml
+
+packages:
+  - pinentry-gnome3
+  # Include papers-thumbnailer otherwise PDF thumbnails won't work in Nautilus
+  # https://github.com/fedora-silverblue/issue-tracker/issues/98
+  # https://pagure.io/fedora-workstation/issue/434
+  - papers-thumbnailer
+  # Include papers-previewer otherwise print previews are broken in Papers
+  # https://github.com/fedora-silverblue/issue-tracker/issues/122
+  # https://pagure.io/fedora-workstation/issue/434
+  - papers-previewer
+  # Papers extension for the Nautilus file manager
+  - papers-nautilus
+  # Make sure that GNOME Software's rpm-ostree plugin is always installed
+  # - gnome-software-rpm-ostree
+  # Needed for GSConnect extension
+  # See: https://github.com/fedora-silverblue/issue-tracker/issues/201
+  - openssl
+
+# Skip Third Party Software page in GNOME Initial Setup as it currently does
+# not work. See: https://bugzilla.redhat.com/show_bug.cgi?id=2362164
+# Users will be offered the option to enable third party repositories again the
+# first time they open GNOME Software.
+postprocess:
+  - |
+    #!/bin/bash
+    set -xeuo pipefail
+
+    cat > /usr/share/gnome-initial-setup/vendor.conf << 'EOF'
+    [pages]
+    # Do not show the Third Party Software page
+    skip=software
+    EOF

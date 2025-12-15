@@ -1,0 +1,10 @@
+metadata:
+  summary: "AlmaLinux KDE"
+
+variables:
+  variant: "kde"
+
+include:
+  - local-kinoite-shared.yaml
+  - almalinux-base-atomic.yaml
+  - packages/kde.yaml

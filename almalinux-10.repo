@@ -1,0 +1,37 @@
+[almalinux-baseos]
+name=AlmaLinux 10 - BaseOS
+mirrorlist=https://mirrors.almalinux.org/mirrorlist/10/baseos
+enabled=1
+gpgcheck=1
+gpgkey=https://repo.almalinux.org/almalinux/RPM-GPG-KEY-AlmaLinux-10
+
+[almalinux-appstream]
+name=AlmaLinux 10 - AppStream
+mirrorlist=https://mirrors.almalinux.org/mirrorlist/10/appstream
+enabled=1
+gpgcheck=1
+gpgkey=https://repo.almalinux.org/almalinux/RPM-GPG-KEY-AlmaLinux-10
+
+[almalinux-extras]
+name=AlmaLinux 10 - Extras
+mirrorlist=https://mirrors.almalinux.org/mirrorlist/10/extras
+enabled=1
+gpgcheck=1
+gpgkey=https://repo.almalinux.org/almalinux/RPM-GPG-KEY-AlmaLinux-10
+
+[almalinux-crb]
+name=AlmaLinux 10 - CRB
+mirrorlist=https://mirrors.almalinux.org/mirrorlist/10/crb
+enabled=1
+gpgcheck=1
+gpgkey=https://repo.almalinux.org/almalinux/RPM-GPG-KEY-AlmaLinux-10
+
+[epel]
+name=Extra Packages for Enterprise Linux 10 - $basearch
+# It is much more secure to use the metalink, but if you wish to use a local mirror
+# place its url here.
+metalink=https://mirrors.fedoraproject.org/metalink?repo=epel-10&arch=$basearch&infra=$infra&content=$contentdir
+enabled=1
+gpgcheck=1
+countme=1
+gpgkey=https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10

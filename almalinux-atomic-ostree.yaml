@@ -1,0 +1,75 @@
+packages:
+  # Explicitely added until it is pulled by our custom release package
+  - almalinux-release
+
+exclude-packages:
+  # - almalinux-logos
+  - almalinux-logos-httpd
+  # Make sure FUSE v2 is not included as it is no longer maintained.
+  # See: https://gitlab.com/fedora/ostree/sig/-/issues/50
+  # - fuse
+  # - fuse-libs
+  # No longer maintained. See: https://pagure.io/fedora-kde/SIG/issue/490
+  - fuse-encfs
+
+postprocess:
+  - |
+    #!/usr/bin/env bash
+    set -xeuo pipefail
+
+    # Fixup release info until we get our own release package
+    rm -rf /usr/lib/swidtag
+
+    PRETTY_NAME="AlmaLinux Atomic"
+    ID="almalinux-atomic"
+    ID_LIKE="almalinux centos fedora"
+    HOME_URL="https://almalinux.org"
+    DOCUMENTATION_URL="https://wiki.almalinux.org/"
+    SUPPORT_URL="https://bugs.almalinux.org/"
+    BUG_SUPPORT_URL="https://bugs.almalinux.org/"
+
+    VARIANT_ID="$(source /usr/lib/os-release; echo "${VARIANT_ID:-base}")"
+    VERSION="$(source /usr/lib/os-release; echo "${OSTREE_VERSION}")"
+    VERSION_ID="$(source /usr/lib/os-release; echo "${VERSION_ID}")"
+
+    if [[ "${VARIANT_ID}" = "silverblue" ]]; then
+      VARIANT="GNOME"
+      VARIANT_ID="gnome"
+    elif [[ "${VARIANT_ID}" = "kinoite" ]]; then
+      VARIANT="KDE"
+      VARIANT_ID="kde"
+    elif [[ "${VARIANT_ID}" = "sway-atomic" ]]; then
+      VARIANT="Sway"
+      VARIANT_ID="sway"
+    elif [[ "${VARIANT_ID}" = "budgie-atomic" ]]; then
+      VARIANT="Budgie"
+      VARIANT_ID="budgie"
+    elif [[ "${VARIANT_ID}" = "cosmic-atomic" ]]; then
+      VARIANT="COSMIC"
+      VARIANT_ID="cosmic"
+    else
+      VARIANT="Base"
+      VARIANT_ID="base"
+    fi
+
+    sed -i \
+      -e "s|^NAME=.*|NAME=\"$PRETTY_NAME\"|" \
+      -e "s|^VERSION=.*|VERSION=\"$VERSION ($VARIANT)\"|" \
+      -e "s|^ID=.*|ID=${ID}\nID_LIKE=\"${ID_LIKE}\"|" \
+      -e "s|^VERSION_CODENAME=.*|VERSION_CODENAME=\"\"|" \
+      -e "s|^PRETTY_NAME=.*|PRETTY_NAME=\"${PRETTY_NAME} ${VARIANT} (${VERSION})\"|" \
+      -e "s|^VARIANT=.*|VARIANT=$VARIANT|" \
+      -e "s|^VARIANT_ID=.*|VARIANT_ID=$VARIANT_ID|" \
+      -e "s|^CPE_NAME=.*|CPE_NAME=\"cpe:/o:almalinux:${VARIANT_ID}:${VERSION_ID}\"|" \
+      -e "s|^DEFAULT_HOSTNAME=.*|DEFAULT_HOSTNAME=${ID}|" \
+      -e "s|^HOME_URL=.*|HOME_URL=\"$HOME_URL\"|" \
+      -e "s|^DOCUMENTATION_URL=.*|DOCUMENTATION_URL=\"$DOCUMENTATION_URL\"|" \
+      -e "s|^SUPPORT_URL=.*|SUPPORT_URL=\"$SUPPORT_URL\"|" \
+      -e "s|^BUG_REPORT_URL=.*|BUG_REPORT_URL=\"$BUG_SUPPORT_URL\"|" \
+      -e "/^REDHAT_BUGZILLA_PRODUCT=/d" \
+      -e "/^REDHAT_BUGZILLA_PRODUCT_VERSION=/d" \
+      -e "/^REDHAT_SUPPORT_PRODUCT=/d" \
+      -e "/^REDHAT_SUPPORT_PRODUCT_VERSION=/d" \
+      /usr/lib/os-release
+
+    cat /usr/lib/os-release
