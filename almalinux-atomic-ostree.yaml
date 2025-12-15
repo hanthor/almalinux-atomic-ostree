@@ -1,6 +1,6 @@
-packages:
   # Explicitely added until it is pulled by our custom release package
   - almalinux-release
+  - almalinux-logos
 
 exclude-packages:
   # - almalinux-logos

@@ -1,0 +1,15 @@
+metadata:
+  summary: "AlmaLinux Atomic GNOME"
+
+variables:
+  distro: "almalinux-atomic-ostree"
+  variant: "gnome"
+
+include:
+  - almalinux-gnome-common.yaml
+  - repos.yaml
+  - almalinux-atomic-ostree.yaml
+
+packages:
+  # Included until we make our own release package
+  - almalinux-release

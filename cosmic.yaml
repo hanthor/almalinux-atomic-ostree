@@ -1,0 +1,15 @@
+metadata:
+  summary: "Fedora Remix COSMIC"
+
+variables:
+  distro: "fedora-remix"
+  variant: "cosmic"
+
+include:
+  - fedora-atomic-desktops/cosmic-atomic-common.yaml
+  - repos.yaml
+  - fedora-remix.yaml
+
+packages:
+  # Included until we make our own release package
+  - fedora-release-cosmic-atomic

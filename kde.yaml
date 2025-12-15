@@ -1,0 +1,20 @@
+metadata:
+  summary: "AlmaLinux Atomic KDE"
+
+variables:
+  distro: "almalinux-atomic-ostree"
+  variant: "kde"
+
+include:
+  - almalinux-kde-common.yaml
+  - repos.yaml
+  - almalinux-atomic-ostree.yaml
+
+packages:
+  # Included until we make our own release package
+  - almalinux-release
+
+exclude-packages:
+  # Does not work well on Image Mode systems
+  # See: https://pagure.io/fedora-kde/SIG/issue/633
+  - plasma-discover-kns

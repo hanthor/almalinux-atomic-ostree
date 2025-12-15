@@ -1,0 +1,15 @@
+metadata:
+  summary: "Fedora Remix KDE Mobile"
+
+variables:
+  distro: "fedora-remix"
+  variant: "kde-mobile"
+
+include:
+  - fedora-atomic-desktops/kinoite-mobile-common.yaml
+  - repos.yaml
+  - fedora-remix.yaml
+
+packages:
+  # Included until we make our own release package
+  - fedora-release-kinoite

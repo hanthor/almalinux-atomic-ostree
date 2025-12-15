@@ -1,0 +1,15 @@
+metadata:
+  summary: "AlmaLinux Atomic Base"
+
+variables:
+  distro: "almalinux-atomic-ostree"
+  variant: "base"
+
+include:
+  - almalinux-base-atomic.yaml
+  - repos.yaml
+  - almalinux-atomic-ostree.yaml
+
+packages:
+  # Included until we make our own release package
+  - almalinux-release

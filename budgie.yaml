@@ -1,0 +1,15 @@
+metadata:
+  summary: "Fedora Remix Budgie"
+
+variables:
+  distro: "fedora-remix"
+  variant: "budgie"
+
+include:
+  - fedora-atomic-desktops/budgie-atomic-common.yaml
+  - repos.yaml
+  - fedora-remix.yaml
+
+packages:
+  # Included until we make our own release package
+  - fedora-release-budgie-atomic

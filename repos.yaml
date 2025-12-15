@@ -1,0 +1,6 @@
+repos:
+  - almalinux-baseos
+  - almalinux-appstream
+  - almalinux-extras
+  - almalinux-crb
+  - epel

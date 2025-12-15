@@ -1,0 +1,14 @@
+version = 1
+
+[[annotations]]
+path = [
+  "*.yaml",
+  ".github/renovate.json",
+  ".gitignore",
+  ".gitmodules",
+  "README.md",
+]
+SPDX-FileCopyrightText = [
+    "Universal Blue Base Images maintainers",
+]
+SPDX-License-Identifier = "MIT"

@@ -1,0 +1,15 @@
+metadata:
+  summary: "Fedora Remix Sway"
+
+variables:
+  distro: "fedora-remix"
+  variant: "sway"
+
+include:
+  - fedora-atomic-desktops/sway-atomic-common.yaml
+  - repos.yaml
+  - fedora-remix.yaml
+
+packages:
+  # Included until we make our own release package
+  - fedora-release-sway-atomic
